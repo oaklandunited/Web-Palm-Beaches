@@ -16,4 +16,4 @@ Session analytics via Microsoft Clarity, loaded only after visitor consent.
 
 ## Privacy Policy
 
-The privacy policy lives at [`privacy-policy.html`](privacy-policy.html) and is available at the clean URL `/privacy` (see `.htaccess`). It documents form handling, Resend, reCAPTCHA, hosting, Clarity, GPC/DNT, and how to reset analytics consent.
+Published Privacy Policy (owner-reviewed): [`privacy-policy.html`](privacy-policy.html), clean URL `/privacy` (see `.htaccess`). Last updated December 11, 2026. Linked from site footers and the analytics consent banner; included in `sitemap.xml`. Documents form handling, Resend, reCAPTCHA, hosting, Clarity, GPC/DNT, and how to reset analytics consent.
