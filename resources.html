@@ -563,7 +563,7 @@
         <h2 class="section-title">Get New Resources First</h2>
         <p class="section-desc">We publish new guides, checklists, and articles regularly. Join our list and we'll send the best ones directly to you — no spam, ever.</p>
       </div>
-      <form class="newsletter-form reveal" action="send_email.php" method="POST">
+      <form class="newsletter-form reveal" action="send_email.php" method="POST" data-clarity-mask="true">
         <input type="hidden" name="form_type" value="newsletter">
         <div class="form-row">
           <input type="text" name="name" placeholder="Your Name" required>
@@ -655,7 +655,7 @@
         <div class="footer-bottom">
       <span>&copy; 2026 Web Palm Beaches. All rights reserved.</span>
       <span class="footer-legal-links">
-        <a href="privacy-policy.html">Privacy Policy</a> | 
+        <a href="/privacy">Privacy Policy</a> | 
         <a href="terms-of-service.html">Terms of Service</a> | 
         <a href="accessibility-statement.html">Accessibility Statement</a>
       </span>
@@ -664,5 +664,6 @@
   </div>
 </footer>
 <script src="shared.js?v=20261120-theme"></script>
+<script src="clarity-consent.js" defer></script>
 </body>
 </html>

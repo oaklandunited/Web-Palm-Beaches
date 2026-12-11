@@ -16,6 +16,7 @@ search-index.json
 # --- Styles & Client Scripts ---
 styles.css
 shared.js
+clarity-consent.js
 
 # --- Core Pages ---
 index.html

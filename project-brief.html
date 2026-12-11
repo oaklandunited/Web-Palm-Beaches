@@ -169,7 +169,7 @@
           <p>Enter your email, optional business name, and what you want to achieve. Your brief streams live as it is written.</p>
         </div>
 
-        <form id="briefForm" novalidate>
+        <form id="briefForm" data-clarity-mask="true" novalidate>
           <!-- Honeypot -->
           <input type="text" name="website_hp" id="website_hp" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -213,7 +213,7 @@
           <div class="consent-box" id="group-consent">
             <input type="checkbox" id="consentCheck" name="consent" required aria-describedby="consentError">
             <div>
-              <label for="consentCheck">I agree that Web Palm Beaches may use my email to follow up on my project inquiry. <strong>Privacy notice:</strong> In v1, your project goals and generated brief are <em>not</em> stored on our servers. See our <a href="privacy-policy.html">Privacy Policy</a>.</label>
+              <label for="consentCheck">I agree that Web Palm Beaches may use my email to follow up on my project inquiry. <strong>Privacy notice:</strong> In v1, your project goals and generated brief are <em>not</em> stored on our servers. See our <a href="/privacy">Privacy Policy</a>.</label>
               <div class="field-error" id="consentError" role="alert">Please check this box to continue.</div>
             </div>
           </div>
@@ -240,7 +240,7 @@
       </section>
 
       <!-- LIVE OUTPUT CARD -->
-      <section class="brief-output-card" id="briefOutputCard" aria-labelledby="briefOutputHeading">
+      <section class="brief-output-card" id="briefOutputCard" aria-labelledby="briefOutputHeading" data-clarity-mask="true">
         <div class="brief-status-bar">
           <div class="brief-status-left">
             <span class="status-dot" id="statusDot" aria-hidden="true"></span>
@@ -342,7 +342,7 @@
     <div class="footer-bottom">
       <span>&copy; 2026 Web Palm Beaches. All rights reserved.</span>
       <span class="footer-legal-links">
-        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="/privacy">Privacy Policy</a> |
         <a href="terms-of-service.html">Terms of Service</a> |
         <a href="accessibility-statement.html">Accessibility Statement</a>
       </span>
@@ -790,5 +790,6 @@
   updateCounters();
 })();
 </script>
+<script src="clarity-consent.js" defer></script>
 </body>
 </html>

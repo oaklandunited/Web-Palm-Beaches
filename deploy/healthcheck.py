@@ -50,6 +50,20 @@ CHECKS = [
         "content_contains": ["search-overlay", "tablist"],
     },
     {
+        "name": "Scripts: clarity-consent.js",
+        "url": f"{BASE_URL}/clarity-consent.js",
+        "method": "GET",
+        "expected_status": 200,
+        "content_contains": ["CLARITY_PROJECT_ID", "consentv2"],
+    },
+    {
+        "name": "Privacy: /privacy",
+        "url": f"{BASE_URL}/privacy",
+        "method": "GET",
+        "expected_status": 200,
+        "content_contains": ["Privacy Policy", "Microsoft Clarity", "Reset cookie choice"],
+    },
+    {
         "name": "Search Index: search-index.json",
         "url": f"{BASE_URL}/search-index.json",
         "method": "GET",

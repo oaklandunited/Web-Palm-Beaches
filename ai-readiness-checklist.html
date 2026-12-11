@@ -710,7 +710,7 @@
             <div class="form-heading">Get Your Free Checklist</div>
             <div class="form-subtext">Enter your info and we'll send the full interactive checklist straight to your inbox.</div>
 
-            <form id="checklistForm" action="send_email.php" method="POST" novalidate>
+            <form id="checklistForm" action="send_email.php" method="POST" data-clarity-mask="true" novalidate>
               <input type="hidden" name="form_type" value="checklist">
               <input type="text" name="website_hp" style="display:none" tabindex="-1" autocomplete="off">
               <input type="hidden" id="checklistRecaptchaToken" name="g-recaptcha-response">
@@ -754,7 +754,7 @@
             <p class="trust-line">&#128274; No spam. Unsubscribe anytime.</p>
           </div>
 
-          <div class="form-success" id="checklistSuccess">
+          <div class="form-success" id="checklistSuccess" data-clarity-mask="true">
             <div class="success-icon">&#10003;</div>
             <h3>You're all set!</h3>
             <p>Your checklist is on its way! Check your email.</p>
@@ -1029,7 +1029,7 @@
         <div class="footer-bottom">
       <span>&copy; 2026 Web Palm Beaches. All rights reserved.</span>
       <span class="footer-legal-links">
-        <a href="privacy-policy.html">Privacy Policy</a> | 
+        <a href="/privacy">Privacy Policy</a> | 
         <a href="terms-of-service.html">Terms of Service</a> | 
         <a href="accessibility-statement.html">Accessibility Statement</a>
       </span>
@@ -1139,5 +1139,6 @@
 
 })();
 </script>
+<script src="clarity-consent.js" defer></script>
 </body>
 </html>
