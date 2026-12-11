@@ -11,6 +11,7 @@
   <url><loc>https://webpalmbeaches.com/process.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://webpalmbeaches.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://webpalmbeaches.com/clients.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://webpalmbeaches.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
   <!-- Industry Pages -->
   <url><loc>https://webpalmbeaches.com/web-design-law-firms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

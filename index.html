@@ -517,7 +517,7 @@ footer{background:var(--bg-dark);border-top:none;padding:3.5rem 0 2rem;color:rgb
     <div class="section-label reveal" style="justify-content:center">Get Started</div>
     <h2 class="section-title reveal stagger-1">Ready to see what AI<br>can do for your business?</h2>
     <p class="section-desc reveal stagger-2">Book a free 30-minute strategy session with Web Palm Beaches. We'll identify the biggest AI opportunities for your business — no pressure, no jargon, just clarity.</p>
-    <form action="send_email.php" method="POST" class="cta-form reveal stagger-3" id="ctaForm">
+    <form action="send_email.php" method="POST" class="cta-form reveal stagger-3" id="ctaForm" data-clarity-mask="true">
   <input type="text" name="website_hp" style="display:none !important" tabindex="-1" autocomplete="off">
   <input type="hidden" name="g-recaptcha-response" id="ctaRecaptchaToken">
   <input type="email" name="visitor_email" placeholder="Enter your email address" aria-label="Email" required>
@@ -604,7 +604,7 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
         <div class="footer-bottom">
       <span>&copy; 2026 Web Palm Beaches. All rights reserved.</span>
       <span class="footer-legal-links">
-        <a href="privacy-policy.html">Privacy Policy</a> | 
+        <a href="/privacy">Privacy Policy</a> | 
         <a href="terms-of-service.html">Terms of Service</a> | 
         <a href="accessibility-statement.html">Accessibility Statement</a>
       </span>
@@ -649,5 +649,6 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
   if (statsEl) statsObserver.observe(statsEl);
 })();
 </script>
+<script src="clarity-consent.js" defer></script>
 </body>
 </html>

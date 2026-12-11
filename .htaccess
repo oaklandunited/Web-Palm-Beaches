@@ -111,9 +111,11 @@ DirectoryIndex index.html index.php
 </Files>
 
 # Clean URL for AI Project Brief (/project-brief -> project-brief.html)
+# Clean URL for Privacy Policy (/privacy -> privacy-policy.html)
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^project-brief/?$ project-brief.html [L,NC]
+RewriteRule ^privacy/?$ privacy-policy.html [L,NC]
 </IfModule>
 
 # BEGIN WordPress

@@ -178,7 +178,7 @@
           <div class="fp-step" data-step="3"><span class="fp-num">03</span>Details</div>
         </div>
 
-        <form id="contactForm" action="contact_handler.php" method="POST" novalidate>
+        <form id="contactForm" action="contact_handler.php" method="POST" data-clarity-mask="true" novalidate>
           <input type="text" name="website_hp" style="display:none !important" tabindex="-1" autocomplete="off">
           <input type="hidden" name="g-recaptcha-response" id="contactRecaptchaToken">
 
@@ -317,7 +317,7 @@
           </div>
         </form>
 
-        <div class="success-message" id="successMessage">
+        <div class="success-message" id="successMessage" data-clarity-mask="true">
           <div class="success-icon">&#9989;</div>
           <h3>Thank You!</h3>
           <p>Your inquiry has been received. Web Palm Beaches will get back to you within 24 hours to schedule your free strategy session.</p>
@@ -421,7 +421,7 @@
         <div class="footer-bottom">
       <span>&copy; 2026 Web Palm Beaches. All rights reserved.</span>
       <span class="footer-legal-links">
-        <a href="privacy-policy.html">Privacy Policy</a> | 
+        <a href="/privacy">Privacy Policy</a> | 
         <a href="terms-of-service.html">Terms of Service</a> | 
         <a href="accessibility-statement.html">Accessibility Statement</a>
       </span>
@@ -579,5 +579,6 @@ if (phoneInput) {
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
+<script src="clarity-consent.js" defer></script>
 </body>
 </html>
