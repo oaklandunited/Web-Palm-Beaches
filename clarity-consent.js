@@ -56,10 +56,20 @@
     });
   }
 
+  function stopClarityCollection() {
+    ensureClarityStub();
+    // Withdraw analytics consent so an already-loaded Clarity instance stops.
+    // Removing the script tag alone does not undo an executed tag.
+    window.clarity('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: 'denied'
+    });
+  }
+
   function loadClarity() {
-    if (document.getElementById('wpb-clarity-script')) return;
     ensureClarityStub();
     signalConsentGranted();
+    if (document.getElementById('wpb-clarity-script')) return;
     var s = document.createElement('script');
     s.id = 'wpb-clarity-script';
     s.async = true;
@@ -155,6 +165,7 @@
         loadClarity();
       } else if (choice === 'decline') {
         writeConsent(DECLINED);
+        stopClarityCollection();
         removeBanner();
       }
     });
@@ -165,6 +176,7 @@
 
   function resetCookieChoice() {
     clearConsent();
+    stopClarityCollection();
     removeBanner();
     if (prefersOptOut()) {
       writeConsent(DECLINED);
@@ -183,8 +195,25 @@
     }
   }
 
+  function onStorageConsentChange(e) {
+    if (!e || e.key !== STORAGE_KEY) return;
+    if (e.newValue === ACCEPTED) {
+      if (!prefersOptOut()) loadClarity();
+      removeBanner();
+      return;
+    }
+    // Cleared or declined in another tab — stop collection immediately.
+    stopClarityCollection();
+    removeBanner();
+    if (e.newValue === DECLINED || prefersOptOut()) return;
+    showBanner();
+  }
+
   function init() {
     bindResetControls();
+    try {
+      window.addEventListener('storage', onStorageConsentChange);
+    } catch (err) { /* ignore */ }
 
     var stored = readConsent();
 

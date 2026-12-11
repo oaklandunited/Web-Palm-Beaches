@@ -6,7 +6,7 @@
   <title>Privacy Policy | Web Palm Beaches</title>
   <meta name="description" content="Privacy Policy for Web Palm Beaches. How we collect, use, and protect information, including Microsoft Clarity analytics and form submissions.">
   <script>/* theme: saved choice > OS preference > light. Runs before paint so there is no flash. */(function(){var t;try{t=localStorage.getItem('wpb-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
-  <link rel="stylesheet" href="styles.css?v=20261120-theme">
+  <link rel="stylesheet" href="/styles.css?v=20261120-theme">
   <style>
     .compliance-wrap { padding: 8rem 0 5rem; }
     .compliance-content { max-width: 800px; margin: 0 auto; }
@@ -79,7 +79,7 @@
       <h2>4. Your Analytics Choice</h2>
       <p>Your Accept or Decline choice is stored in your browser under <code>wpb-analytics-consent</code>. We honor Global Privacy Control (GPC) and Do Not Track (DNT): when either signal is present, Clarity is not loaded.</p>
       <div class="consent-reset-wrap">
-        <p>You can withdraw a previous choice at any time. Resetting clears the stored preference and shows the consent banner again (unless GPC/DNT is active).</p>
+        <p>You can withdraw a previous choice at any time. Resetting clears the stored preference, stops Clarity collection, and shows the consent banner again (unless GPC/DNT is active, in which case the banner stays hidden and Clarity remains off).</p>
         <button type="button" class="consent-reset-btn" data-wpb-consent-reset>Reset cookie choice</button>
       </div>
 
@@ -95,7 +95,8 @@
       <h2>6. Sharing &amp; Service Providers</h2>
       <p>We do not sell your personal information. We share data only with service providers needed to operate the site:</p>
       <ul>
-        <li><strong>Resend:</strong> Form and lead notification emails are sent through Resend's transactional email API over HTTPS.</li>
+        <li><strong>Resend:</strong> Form and lead notification emails are normally sent through Resend's transactional email API over HTTPS.</li>
+        <li><strong>PHP mail fallback:</strong> Some form handlers (for example <code>send_email.php</code>) fall back to the server's PHP <code>mail()</code> function if Resend is unavailable, unconfigured, or returns an error. That fallback uses the host mail transport and is not the Resend HTTPS API.</li>
         <li><strong>Google reCAPTCHA:</strong> Some forms use reCAPTCHA v3 to help reduce spam and abuse. Google may process technical data as described in Google's privacy terms.</li>
         <li><strong>Hosting:</strong> The website is hosted on GoDaddy cPanel hosting; hosting infrastructure may process standard server logs.</li>
         <li><strong>Microsoft Clarity:</strong> Only if you accept analytics consent, as described above.</li>
@@ -175,7 +176,7 @@
   </div>
 </footer>
 
-<script src="shared.js?v=20261120-theme"></script>
-<script src="clarity-consent.js" defer></script>
+<script src="/shared.js?v=20261120-theme"></script>
+<script src="/clarity-consent.js" defer></script>
 </body>
 </html>

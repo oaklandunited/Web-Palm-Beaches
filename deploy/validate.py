@@ -132,6 +132,13 @@ def validate_html_assets(html_files, manifest_set, repo_root="."):
                 continue
 
             rel_target = clean_url.lstrip("/")
+            # Clean URL rewrites defined in .htaccess
+            rewrite_targets = {
+                "privacy": "privacy-policy.html",
+                "project-brief": "project-brief.html",
+            }
+            if rel_target in rewrite_targets:
+                rel_target = rewrite_targets[rel_target]
             total_links_checked += 1
 
             # Target must exist in repository

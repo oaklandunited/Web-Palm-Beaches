@@ -115,7 +115,8 @@ DirectoryIndex index.html index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^project-brief/?$ project-brief.html [L,NC]
-RewriteRule ^privacy/?$ privacy-policy.html [L,NC]
+RewriteRule ^privacy/$ /privacy [R=301,L]
+RewriteRule ^privacy$ privacy-policy.html [L,NC]
 </IfModule>
 
 # BEGIN WordPress
