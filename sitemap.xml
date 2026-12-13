@@ -1,57 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
-  <url><loc>https://webpalmbeaches.com/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/services.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/solutions.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/pricing.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/project-brief</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/case-studies.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/process.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/contact.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/services.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/solutions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/pricing.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/project-brief</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/about.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/case-studies.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/process.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/contact.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/clients.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/privacy</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/privacy</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/terms-of-service.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/accessibility-statement.html</loc><lastmod>2026-12-13</lastmod></url>
 
   <!-- Industry Pages -->
   <url><loc>https://webpalmbeaches.com/web-design-law-firms.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/web-design-medical.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/web-design-real-estate.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/web-design-restaurants.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/web-design-contractors.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/web-design-medical.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/web-design-real-estate.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/web-design-restaurants.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/web-design-contractors.html</loc><lastmod>2026-12-13</lastmod></url>
+
+  <!-- Solutions verticals -->
+  <url><loc>https://webpalmbeaches.com/solutions-healthcare-ai-palm-beach.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/solutions-legal-ai-compliance.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/solutions-real-estate-ai-automation.html</loc><lastmod>2026-12-13</lastmod></url>
 
   <!-- Location Pages -->
   <url><loc>https://webpalmbeaches.com/ai-consulting-west-palm-beach.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/ai-consulting-boca-raton.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/ai-consulting-boca-raton.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/ai-consulting-delray-beach.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/ai-consulting-jupiter.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/ai-consulting-jupiter.html</loc><lastmod>2026-12-13</lastmod></url>
 
   <!-- Resources -->
   <url><loc>https://webpalmbeaches.com/resources.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/ai-readiness-checklist.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/resources-local-seo-guide-south-florida.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/resources-ai-tool-audit-template.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/ai-for-small-business.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/ai-team-training.html</loc><lastmod>2026-12-13</lastmod></url>
 
   <!-- Blog -->
-  <url><loc>https://webpalmbeaches.com/blog.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-website-cost-palm-beach-county.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-wordpress-vs-custom-web-design.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-mobile-first-web-design-south-florida.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-what-is-ai-automation.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-five-tasks-to-automate-palm-beach.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-how-long-to-build-website.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-what-is-aeo-answer-engine-optimization.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-automate-google-reviews-ai.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-google-business-profile-optimization.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-how-to-get-more-google-reviews.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-website-speed-optimization.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-local-seo-vs-national-seo.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-website-cost-palm-beach-county.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-wordpress-vs-custom-web-design.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-mobile-first-web-design-south-florida.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-what-is-ai-automation.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-five-tasks-to-automate-palm-beach.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-how-long-to-build-website.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-what-is-aeo-answer-engine-optimization.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-automate-google-reviews-ai.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-google-business-profile-optimization.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-how-to-get-more-google-reviews.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-website-speed-optimization.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-local-seo-vs-national-seo.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/blog-rank-google-maps-west-palm-beach.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-ai-lead-generation-small-business.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-what-is-schema-markup.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-how-ai-can-help-south-florida-business.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-ai-chatbots-for-small-business.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/blog-five-signs-website-costing-customers.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/ai-for-small-business.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://webpalmbeaches.com/ai-team-training.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-ai-lead-generation-small-business.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-what-is-schema-markup.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-how-ai-can-help-south-florida-business.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-ai-chatbots-for-small-business.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-five-signs-website-costing-customers.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://webpalmbeaches.com/blog-ai-small-teams-vs-big-teams.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-florida-ai-compliance-directory.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://webpalmbeaches.com/blog-hipaa-compliance-ai-chatbots-florida.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

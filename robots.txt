@@ -3,4 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /editor.html
 
+# Answer / search crawlers are allowed (no Disallow for GPTBot, ClaudeBot,
+# PerplexityBot, or Google-Extended). Prefer /llms.txt for entity summary.
 Sitemap: https://webpalmbeaches.com/sitemap.xml
