@@ -41,14 +41,14 @@ LD_JSON_RE = re.compile(
     re.DOTALL | re.IGNORECASE,
 )
 
-# Phone / email links used in nav + footer (not educational blog samples).
+# Any business tel: CTA anchor (nav/footer/body). Non-anchor tel: prose in blogs is untouched.
 PHONE_LINK_RE = re.compile(
-    r'(<a\b(?=[^>]*\bclass=["\'][^"\']*\b(?:nav-phone|footer-phone|phone-link)\b)[^>]*\bhref=["\'])tel:[^"\']+(["\'][^>]*>)([^<]*)(</a>)',
+    r'(<a\b(?=[^>]*\bhref=["\']tel:)[^>]*\bhref=["\'])tel:[^"\']*(["\'])([^>]*>)([^<]*)(</a>)',
     re.IGNORECASE,
 )
 
 MAILTO_CONTACT_RE = re.compile(
-    r'(<a\b(?=[^>]*\bhref=["\']mailto:)[^>]*\bhref=["\'])mailto:[^"\']+(["\'][^>]*>)([^<]*)(</a>)',
+    r'(<a\b(?=[^>]*\bhref=["\']mailto:)[^>]*\bhref=["\'])mailto:[^"\']*(["\'][^>]*>)([^<]*)(</a>)',
     re.IGNORECASE,
 )
 
@@ -270,9 +270,9 @@ def render_reviews_block(profile: dict[str, Any]) -> str:
             continue
         role = source or "Client review"
         initial = html.escape(author[:1].upper() if author else "?")
+        # Do not invent star ratings — schema has no rating field unless owner adds one later.
         cards.append(
             f"""      <div class="testimonial reveal">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <blockquote>"{quote}"</blockquote>
         <div class="testimonial-author">
           <div class="testimonial-avatar">{initial}</div>
@@ -509,126 +509,8 @@ def contains_business_node(obj: Any) -> bool:
     return False
 
 
-def profile_needs_structured_proof(profile: dict[str, Any]) -> bool:
-    return bool(
-        build_award_schema(profile.get("awards") or [])
-        or build_review_schema(permissioned(profile.get("reviews")))
-    )
-
-
-def surgical_json_ld_body(body: str, profile: dict[str, Any]) -> str:
-    """Update telephone/email/sameAs/address scalars in place to avoid reformatting FAQ graphs."""
-    new_body = body
-    phone = (profile.get("phone") or "").strip()
-    if phone:
-        ps = format_phone_schema(phone)
-
-        def tel_sub(m: re.Match[str]) -> str:
-            return f'{m.group(1)}{ps}{m.group(2)}'
-
-        new_body = re.sub(r'("telephone"\s*:\s*")[^"]*(")', tel_sub, new_body)
-
-    email = (profile.get("email") or "").strip()
-    if email:
-        if re.search(r'"email"\s*:', new_body):
-            def email_sub(m: re.Match[str]) -> str:
-                return f'{m.group(1)}{email}{m.group(2)}'
-
-            new_body = re.sub(r'("email"\s*:\s*")[^"]*(")', email_sub, new_body)
-        else:
-            # Insert email after the first telephone field, matching that line's indent.
-            def insert_email(m: re.Match[str]) -> str:
-                indent = m.group(1)
-                tel_prop = m.group(2)
-                return f'{indent}{tel_prop},\n{indent}"email": "{email}"'
-
-            new_body2, n = re.subn(
-                r'^([ \t]*)("telephone"\s*:\s*"[^"]*")',
-                insert_email,
-                new_body,
-                count=1,
-                flags=re.MULTILINE,
-            )
-            if n:
-                new_body = new_body2
-
-    street = profile.get("streetAddress") or {}
-    street_line = (street.get("street") or "").strip()
-    if street_line:
-        if re.search(r'"streetAddress"\s*:', new_body):
-            new_body = re.sub(
-                r'("streetAddress"\s*:\s*")[^"]*(")',
-                lambda m: f'{m.group(1)}{street_line}{m.group(2)}',
-                new_body,
-            )
-        else:
-            # Insert streetAddress into the first PostalAddress object.
-            def insert_street(m: re.Match[str]) -> str:
-                return (
-                    f'{m.group(1)}\n'
-                    f'        "streetAddress": "{street_line}",'
-                )
-
-            new_body2, n = re.subn(
-                r'("@type"\s*:\s*"PostalAddress")\s*,?',
-                insert_street,
-                new_body,
-                count=1,
-            )
-            if n:
-                new_body = new_body2
-    # When street empty, do not invent a streetAddress key.
-
-    for key, val in (
-        ("addressLocality", (street.get("city") or "").strip()),
-        ("addressRegion", (street.get("region") or "").strip()),
-        ("postalCode", (street.get("postalCode") or "").strip()),
-        ("addressCountry", (street.get("country") or "").strip()),
-    ):
-        if not val:
-            continue
-        if re.search(rf'"{key}"\s*:', new_body):
-            new_body = re.sub(
-                rf'("{key}"\s*:\s*")[^"]*(")',
-                lambda m, v=val: f'{m.group(1)}{v}{m.group(2)}',
-                new_body,
-            )
-
-    legal = (profile.get("legalName") or "").strip()
-    # Only rename the business node name when it is clearly Web Palm Beaches today.
-    if legal:
-        new_body = re.sub(
-            r'("name"\s*:\s*")Web Palm Beaches(")',
-            lambda m: f'{m.group(1)}{legal}{m.group(2)}',
-            new_body,
-        )
-
-    gbp = (profile.get("googleBusinessProfileUrl") or "").strip()
-    if gbp:
-        if re.search(r'"sameAs"\s*:\s*\[\s*\]', new_body):
-            new_body = re.sub(
-                r'"sameAs"\s*:\s*\[\s*\]',
-                f'"sameAs": ["{gbp}"]',
-                new_body,
-                count=1,
-            )
-        elif re.search(r'"sameAs"\s*:', new_body):
-            pass  # leave richer sameAs lists alone; full patch path handles merges
-        else:
-            new_body2, n = re.subn(
-                r'("telephone"\s*:\s*"[^"]*")',
-                lambda m: f'{m.group(1)},\n      "sameAs": ["{gbp}"]',
-                new_body,
-                count=1,
-            )
-            if n:
-                new_body = new_body2
-
-    return new_body
-
-
-def apply_json_ld(content: str, profile: dict[str, Any]) -> str:
-    needs_proof = profile_needs_structured_proof(profile)
+def apply_json_ld(content: str, profile: dict[str, Any], rel_path: str = "") -> str:
+    """Always parse+patch LocalBusiness/ProfessionalService so clears/revokes stay consistent."""
 
     def repl(match: re.Match[str]) -> str:
         prefix, body, suffix = match.group(1), match.group(2), match.group(3)
@@ -637,28 +519,21 @@ def apply_json_ld(content: str, profile: dict[str, Any]) -> str:
             return match.group(0)
         if "LocalBusiness" not in stripped and "ProfessionalService" not in stripped:
             return match.group(0)
-
-        # Awards / permissioned reviews require structural JSON edits.
-        if needs_proof:
-            try:
-                original = json.loads(stripped)
-            except json.JSONDecodeError:
-                return match.group(0)
-            data = json.loads(stripped)
-            walk_and_patch(data, profile)
-            inject_award_nodes_into_graph(data, profile)
-            if data == original:
-                return match.group(0)
-            dumped = json.dumps(data, indent=2, ensure_ascii=False)
-            indented = "\n".join(
-                ("  " + line if line else line) for line in dumped.splitlines()
-            )
-            return f"{prefix}\n{indented}\n{suffix}"
-
-        updated = surgical_json_ld_body(body, profile)
-        if updated == body:
+        try:
+            original = json.loads(stripped)
+        except json.JSONDecodeError as e:
+            where = rel_path or "HTML"
+            raise ValueError(f"{where}: malformed business JSON-LD: {e}") from e
+        data = json.loads(stripped)
+        walk_and_patch(data, profile)
+        inject_award_nodes_into_graph(data, profile)
+        if data == original:
             return match.group(0)
-        return f"{prefix}{updated}{suffix}"
+        dumped = json.dumps(data, indent=2, ensure_ascii=False)
+        indented = "\n".join(
+            ("  " + line if line else line) for line in dumped.splitlines()
+        )
+        return f"{prefix}\n{indented}\n{suffix}"
 
     return LD_JSON_RE.sub(repl, content)
 
@@ -670,40 +545,81 @@ _PHONE_IN_TEXT_RE = re.compile(
 
 def apply_phone_links(content: str, profile: dict[str, Any]) -> str:
     phone = (profile.get("phone") or "").strip()
-    if not phone:
-        return PHONE_LINK_RE.sub("", content)
-
-    disp = format_phone_display(phone)
-    tel = format_phone_tel(phone)
+    disp = format_phone_display(phone) if phone else ""
+    tel_value = digits_only(phone)  # href="tel:{tel_value}"
 
     def repl(match: re.Match[str]) -> str:
-        inner = match.group(3)
-        if _PHONE_IN_TEXT_RE.search(inner):
-            new_inner = _PHONE_IN_TEXT_RE.sub(disp, inner, count=1)
-        else:
-            new_inner = disp
-        return f"{match.group(1)}{tel}{match.group(2)}{new_inner}{match.group(4)}"
+        # 1=...href="  2="  3=rest of tag through >  4=inner  5=</a>
+        tag_rest = match.group(3)
+        inner = match.group(4)
+        if phone:
+            if _PHONE_IN_TEXT_RE.search(inner):
+                new_inner = _PHONE_IN_TEXT_RE.sub(disp, inner, count=1)
+            elif not inner.strip():
+                new_inner = disp
+            elif disp in inner:
+                new_inner = inner
+            else:
+                # CTA copy without digits ("Call now" / "Or call us directly:") — append number.
+                new_inner = f"{inner.rstrip()} {disp}".strip()
+            tag_rest = re.sub(r"\s+hidden\b", "", tag_rest, flags=re.I)
+            tag_rest = re.sub(r'\s+data-bp-phone(?:="[^"]*")?', "", tag_rest, flags=re.I)
+            return (
+                f"{match.group(1)}tel:{tel_value}{match.group(2)}"
+                f"{tag_rest}{new_inner}{match.group(5)}"
+            )
+
+        # Clear dial target but keep a restorable slot (do not delete the anchor).
+        new_inner = _PHONE_IN_TEXT_RE.sub("", inner)
+        new_inner = re.sub(r"\s{2,}", " ", new_inner).strip()
+        if "data-bp-phone" not in tag_rest:
+            tag_rest = tag_rest[:-1] + " data-bp-phone hidden>"
+        elif not re.search(r"\bhidden\b", tag_rest, flags=re.I):
+            tag_rest = tag_rest[:-1] + " hidden>"
+        return f"{match.group(1)}tel:{match.group(2)}{tag_rest}{new_inner}{match.group(5)}"
 
     return PHONE_LINK_RE.sub(repl, content)
 
 
 def apply_contact_mailto(content: str, profile: dict[str, Any], rel_path: str) -> str:
-    """Update visible contact mailto on contact + privacy pages only."""
+    """Update or clear visible contact mailto on contact + privacy pages only."""
     if rel_path not in ("contact.html", "privacy-policy.html"):
         return content
     email = (profile.get("email") or "").strip()
-    if not email:
-        return content
 
     def repl(match: re.Match[str]) -> str:
-        return f"{match.group(1)}mailto:{email}{match.group(2)}{email}{match.group(4)}"
+        # MAILTO_CONTACT_RE: 1=...href="  2="...>  3=inner  4=</a>
+        tag = match.group(2)
+        inner = match.group(3)
+        if email:
+            tag = re.sub(r"\s+hidden\b", "", tag, flags=re.I)
+            tag = re.sub(r'\s+data-bp-email(?:="[^"]*")?', "", tag, flags=re.I)
+            new_inner = email if (not inner.strip() or "data-bp-email" in match.group(0) or "@" in inner) else inner
+            if "@" in inner:
+                new_inner = re.sub(
+                    r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}",
+                    email,
+                    inner,
+                    count=1,
+                    flags=re.I,
+                )
+            elif not inner.strip():
+                new_inner = email
+            else:
+                new_inner = email
+            return f"{match.group(1)}mailto:{email}{tag}{new_inner}{match.group(4)}"
+        if "data-bp-email" not in tag:
+            tag = tag[:-1] + " data-bp-email hidden>"
+        elif not re.search(r"\bhidden\b", tag, flags=re.I):
+            tag = tag[:-1] + " hidden>"
+        return f"{match.group(1)}mailto:{tag}{match.group(4)}"
 
     return MAILTO_CONTACT_RE.sub(repl, content)
 
 
 def sync_html(content: str, profile: dict[str, Any], rel_path: str) -> str:
     out = apply_markers(content, profile)
-    out = apply_json_ld(out, profile)
+    out = apply_json_ld(out, profile, rel_path=rel_path)
     out = apply_phone_links(out, profile)
     out = apply_contact_mailto(out, profile, rel_path)
     return out

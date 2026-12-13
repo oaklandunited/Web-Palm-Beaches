@@ -18,8 +18,9 @@ styles.css
 shared.js
 clarity-consent.js
 
-# --- Published business profile (baked into HTML/JSON-LD via deploy/sync_business_profile.py) ---
-data/business-profile.json
+# NOTE: data/business-profile.json stays in git as the sync source of truth but is
+# intentionally NOT deployed (may contain unpublished / unpermissioned drafts).
+# Values are baked into HTML + JSON-LD by deploy/sync_business_profile.py.
 
 # --- Core Pages ---
 index.html

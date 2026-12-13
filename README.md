@@ -20,6 +20,8 @@ python3 deploy/sync_business_profile.py
 
 4. Commit the HTML changes the sync writes, then deploy with the usual [`deploy/`](deploy/README.md) flow. `python3 deploy/validate.py` fails if the HTML is out of sync with the JSON.
 
+`data/business-profile.json` is the git source of truth for sync only — it is **not** listed in `deploy/publish-manifest.txt`, so the raw file (including any unpermissioned drafts) is not uploaded to the document root. Published values live in baked HTML/JSON-LD.
+
 Empty street, GBP, awards, or unpermissioned reviews/clients are omitted (nothing blank or invented). Sync ignores `reviews` / `clients` unless `permissionGranted` is `true`. Clarity and privacy behavior are unchanged by this path.
 
 ## Microsoft Clarity (analytics)
