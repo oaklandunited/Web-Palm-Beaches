@@ -16,6 +16,13 @@ search-index.json
 
 # --- Styles & Client Scripts ---
 assets/Web-Palm-Beaches-Banner-with-Title.svg
+fonts/fonts.css
+fonts/S6u9w4BMUTPHh7USSwiPGQ.woff2
+fonts/S6uyw4BMUTPHjx4wXg.woff2
+fonts/S6u9w4BMUTPHh6UVSwiPGQ.woff2
+fonts/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2
+assets/heroes/home-hero.jpg
+assets/heroes/contact-hero.jpg
 styles.css
 shared.js
 clarity-consent.js

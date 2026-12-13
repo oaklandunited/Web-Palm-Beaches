@@ -618,3 +618,73 @@
   }
   sync();
 })();
+
+// === Deferred reCAPTCHA v3 loader ===
+// Loads Google's script only on first form interaction / explicit request so it
+// is not render-blocking in <head>. Pages call window.wpbRecaptcha.ready(cb).
+(function() {
+  'use strict';
+  const SITE_KEY = '6LfDwJ8sAAAAAIQjuj2glcLYBM8DlKZboLlLEU9_';
+  const SRC = 'https://www.google.com/recaptcha/api.js?render=' + SITE_KEY;
+  let loading = null;
+
+  function loadScript() {
+    if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
+      return Promise.resolve(window.grecaptcha);
+    }
+    if (loading) return loading;
+    loading = new Promise(function(resolve, reject) {
+      const s = document.createElement('script');
+      s.src = SRC;
+      s.async = true;
+      s.onload = function() {
+        if (!window.grecaptcha) {
+          reject(new Error('reCAPTCHA failed to initialize'));
+          return;
+        }
+        window.grecaptcha.ready(function() { resolve(window.grecaptcha); });
+      };
+      s.onerror = function() { reject(new Error('reCAPTCHA script failed to load')); };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+
+  function ready(cb) {
+    return loadScript().then(function(grecaptcha) {
+      if (typeof cb === 'function') cb(grecaptcha);
+      return grecaptcha;
+    });
+  }
+
+  function execute(action) {
+    return ready().then(function(grecaptcha) {
+      return grecaptcha.execute(SITE_KEY, { action: action || 'submit' });
+    });
+  }
+
+  window.wpbRecaptcha = { siteKey: SITE_KEY, ready: ready, execute: execute, load: loadScript };
+
+  function armLazyLoad(root) {
+    const form = root || document;
+    const fields = form.querySelectorAll('form input, form textarea, form select, form button[type="submit"]');
+    if (!fields.length) return;
+    const kick = function() {
+      loadScript().catch(function() {});
+      fields.forEach(function(el) {
+        el.removeEventListener('focus', kick);
+        el.removeEventListener('pointerdown', kick);
+      });
+    };
+    fields.forEach(function(el) {
+      el.addEventListener('focus', kick, { once: true, passive: true });
+      el.addEventListener('pointerdown', kick, { once: true, passive: true });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { armLazyLoad(document); });
+  } else {
+    armLazyLoad(document);
+  }
+})();
