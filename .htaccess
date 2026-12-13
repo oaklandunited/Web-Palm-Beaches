@@ -38,13 +38,17 @@ RewriteRule ^ https://webpalmbeaches.com%{REQUEST_URI} [L,R=301]
 
 # Clean URL rewrites (must resolve to real HTML files)
 RewriteRule ^project-brief/?$ project-brief.html [L,NC]
-RewriteRule ^privacy/?$ privacy-policy.html [L,NC]
+# Canonicalize trailing slash so relative nav links on privacy-policy.html resolve
+RewriteRule ^privacy/$ /privacy [R=301,L]
+RewriteRule ^privacy$ privacy-policy.html [L,NC]
 
 # Legacy WordPress / compromise paths → 410 Gone (not 500 soft-fail)
+# Do not blanket-410 wp-content/: residual static uploads (e.g. logo SVG) must
+# stay reachable until WPB-2 migrates consumers to /assets/. Block PHP only.
 RewriteRule ^wp-login\.php$ - [G,L]
 RewriteRule ^wp-admin(?:/|$) - [G,L]
 RewriteRule ^wp-includes(?:/|$) - [G,L]
-RewriteRule ^wp-content(?:/|$) - [G,L]
+RewriteRule ^wp-content/.*\.(?:php[0-9]?|phtml|phar)$ - [NC,G,L]
 RewriteRule ^xmlrpc\.php$ - [G,L]
 RewriteRule ^index\.php$ - [G,L]
 RewriteRule ^wp-config\.php$ - [G,L]
