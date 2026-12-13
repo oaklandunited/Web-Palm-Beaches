@@ -30,6 +30,7 @@ contact.html
 clients.html
 process.html
 thank-you.html
+404.html
 editor.html
 
 # --- Legal & Compliance ---
