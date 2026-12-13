@@ -18,6 +18,9 @@ styles.css
 shared.js
 clarity-consent.js
 
+# --- Published business profile (baked into HTML/JSON-LD via deploy/sync_business_profile.py) ---
+data/business-profile.json
+
 # --- Core Pages ---
 index.html
 services.html

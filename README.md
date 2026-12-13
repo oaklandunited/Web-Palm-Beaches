@@ -4,6 +4,24 @@ Marketing site for Web Palm Beaches (`webpalmbeaches.com`) — AI consulting and
 
 Static HTML/CSS/JS with PHP form endpoints, published to GoDaddy cPanel via the safe deploy system in [`deploy/README.md`](deploy/README.md).
 
+## Business profile (NAP, reviews, awards, clients)
+
+Canonical published facts live in [`data/business-profile.json`](data/business-profile.json) (schema v1). Pages and JSON-LD must include those values in the **served HTML** — there is no client-side fetch of the profile for SEO.
+
+### How the marketing dashboard Publish flow updates it
+
+1. In the [GM marketing dashboard](https://github.com/oaklandunited/gm-marketing-dashboard), open **Profile** for brand `web-palm-beaches`, edit NAP / awards / permissioned reviews / clients, and click **Publish to site**.
+2. The dashboard API (with `GITHUB_TOKEN` + `DASHBOARD_PUBLISH_SECRET`) opens a PR on this repo that updates only `data/business-profile.json` (branch like `business-profile/v{N}-…`, title `chore: update business profile v{N}`).
+3. After that PR is merged (or in the same follow-up commit), bake the JSON into HTML + LocalBusiness / Review / award schema:
+
+```bash
+python3 deploy/sync_business_profile.py
+```
+
+4. Commit the HTML changes the sync writes, then deploy with the usual [`deploy/`](deploy/README.md) flow. `python3 deploy/validate.py` fails if the HTML is out of sync with the JSON.
+
+Empty street, GBP, awards, or unpermissioned reviews/clients are omitted (nothing blank or invented). Sync ignores `reviews` / `clients` unless `permissionGranted` is `true`. Clarity and privacy behavior are unchanged by this path.
+
 ## Microsoft Clarity (analytics)
 
 Session analytics via Microsoft Clarity, loaded only after visitor consent.

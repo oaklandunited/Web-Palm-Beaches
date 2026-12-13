@@ -107,6 +107,9 @@ If an unexpected issue occurs on production:
 You can also run the deployment engine directly from your Mac or local terminal:
 
 ```bash
+# 0. After data/business-profile.json changes (dashboard Publish), bake into HTML/JSON-LD
+python3 deploy/sync_business_profile.py
+
 # 1. Run Pre-flight Validation
 python3 deploy/validate.py
 
