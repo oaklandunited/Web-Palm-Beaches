@@ -110,10 +110,20 @@ DirectoryIndex index.html index.php
 	</IfModule>
 </Files>
 
+# Canonical host: force HTTPS and apex (no www)
 # Clean URL for AI Project Brief (/project-brief -> project-brief.html)
 # Clean URL for Privacy Policy (/privacy -> privacy-policy.html)
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# http -> https (apex)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://webpalmbeaches.com%{REQUEST_URI} [L,R=301]
+
+# www -> apex
+RewriteCond %{HTTP_HOST} ^www\.webpalmbeaches\.com$ [NC]
+RewriteRule ^ https://webpalmbeaches.com%{REQUEST_URI} [L,R=301]
+
 RewriteRule ^project-brief/?$ project-brief.html [L,NC]
 RewriteRule ^privacy/$ /privacy [R=301,L]
 RewriteRule ^privacy$ privacy-policy.html [L,NC]
