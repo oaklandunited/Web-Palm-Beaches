@@ -70,18 +70,23 @@
     });
   }
 
-  // Scroll reveal with optimized observer
+  // Scroll reveal with optimized observer (guard IO so missing API can't
+  // abort this script before tabs/counters init)
   const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
   if (revealEls.length) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealObserver.observe(el));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
   }
 
   // Smooth scroll with event delegation
@@ -134,7 +139,12 @@
     if (focusBtn) btn.focus();
 
     const panel = document.getElementById(target);
-    if (panel) panel.classList.add('active');
+    if (panel) {
+      panel.classList.add('active');
+      // Counters inside newly shown panels were display:none, so IO never
+      // fired — notify so they can animate once visible.
+      document.dispatchEvent(new CustomEvent('wpb:tabchange', { detail: { panel } }));
+    }
   }
 
   tabsContainer.addEventListener('click', (e) => {
@@ -213,44 +223,84 @@
 })();
 
 // Counter animation with requestAnimationFrame
+// Observe each [data-count] on its own so counters work anywhere — including
+// inside tab panels that only become visible when selected. Reduced-motion
+// users get the final values immediately (no animation).
 (function() {
   'use strict';
-  function animateCounters() {
-    const counters = document.querySelectorAll('[data-count]');
-    counters.forEach(el => {
-      const target = parseInt(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      const prefix = el.dataset.prefix || '';
-      const duration = 1500;
-      const startTime = performance.now();
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
 
-      function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const current = target * progress;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finalText = (el) =>
+    (el.dataset.prefix || '') + parseInt(el.dataset.count, 10) + (el.dataset.suffix || '');
 
-        el.textContent = prefix + Math.round(current) + suffix;
+  function animateCounter(el) {
+    if (el.dataset.counted === '1') return;
+    el.dataset.counted = '1';
+    if (reduceMotion) {
+      el.textContent = finalText(el);
+      return;
+    }
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    const duration = 1500;
+    const startTime = performance.now();
 
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        }
-      }
+    function update(currentTime) {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      el.textContent = prefix + Math.round(target * progress) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
 
-      requestAnimationFrame(update);
+  function isInViewport(el) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return false;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    return rect.top < vh && rect.bottom > 0;
+  }
+
+  function revealIn(root) {
+    (root || document).querySelectorAll('[data-count]').forEach((el) => {
+      if (el.dataset.counted === '1') return;
+      if (isInViewport(el)) animateCounter(el);
     });
   }
 
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounters();
-        counterObserver.disconnect();
-      }
+  if (reduceMotion) {
+    counters.forEach((el) => {
+      el.textContent = finalText(el);
+      el.dataset.counted = '1';
     });
-  }, { threshold: 0.3 });
+    return;
+  }
 
-  const counterSection = document.querySelector('.counters-row');
-  if (counterSection) counterObserver.observe(counterSection);
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    counters.forEach((el) => counterObserver.observe(el));
+  } else {
+    counters.forEach((el) => {
+      el.textContent = finalText(el);
+      el.dataset.counted = '1';
+    });
+  }
+
+  // When a tab panel becomes active, counters that were display:none may not
+  // get an IO callback in every browser — flush any now-visible ones.
+  document.addEventListener('wpb:tabchange', (e) => {
+    const panel = e.detail && e.detail.panel;
+    requestAnimationFrame(() => revealIn(panel || document));
+  });
 })();
 
 // Parallax effect with throttling
