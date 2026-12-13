@@ -643,11 +643,15 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
   </div>
 </footer>
 
-<script src="shared.js?v=20261120-theme"></script>
+<script src="shared.js?v=20260313-counters"></script>
 <script>
-// Counter animation for hero stats
+// Counter animation for hero stats (final values already in HTML;
+// reduced-motion keeps them; otherwise count up when visible)
 (function() {
   'use strict';
+  const statsEl = document.querySelector('.hero-stats');
+  if (!statsEl) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function animateHeroCounters() {
     document.querySelectorAll('.stat-number').forEach(el => {
       const text = el.textContent;
@@ -667,6 +671,7 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
       }, 30);
     });
   }
+  if (!('IntersectionObserver' in window)) return;
   const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -675,8 +680,7 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
       }
     });
   }, { threshold: 0.5 });
-  const statsEl = document.querySelector('.hero-stats');
-  if (statsEl) statsObserver.observe(statsEl);
+  statsObserver.observe(statsEl);
 })();
 </script>
 <script src="clarity-consent.js" defer></script>
