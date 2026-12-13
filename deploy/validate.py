@@ -162,14 +162,52 @@ def validate_commit_sha(expected_sha=None):
         return actual_sha, [f"Commit mismatch: Expected {expected_sha} but repository HEAD is at {actual_sha}."]
     return actual_sha, []
 
+# City SEO pages must keep empty bp:clients/reviews/awards hooks for dashboard Publish.
+CITY_PROFILE_MARKER_PAGES = (
+    "ai-consulting-west-palm-beach.html",
+    "ai-consulting-boca-raton.html",
+    "ai-consulting-delray-beach.html",
+    "ai-consulting-jupiter.html",
+)
+CITY_PROFILE_MARKERS = ("clients", "reviews", "awards")
+
+
+def validate_city_profile_markers(repo_root="."):
+    """Every city page needs bp:clients/reviews/awards so Publish can fill without another HTML edit."""
+    errors = []
+    for rel_path in CITY_PROFILE_MARKER_PAGES:
+        full_path = os.path.join(repo_root, rel_path)
+        if not os.path.isfile(full_path):
+            errors.append(f"Missing city page for business-profile markers: {rel_path}")
+            continue
+        try:
+            with open(full_path, "r", encoding="utf-8") as f:
+                content = f.read()
+        except OSError as e:
+            errors.append(f"Could not read {rel_path}: {e}")
+            continue
+        for name in CITY_PROFILE_MARKERS:
+            start = f"bp:{name}:start"
+            end = f"bp:{name}:end"
+            if start not in content or end not in content:
+                errors.append(
+                    f"{rel_path}: missing <!-- {start} --> / <!-- {end} --> markers "
+                    "(required for business-profile sync)"
+                )
+    return errors
+
+
 def validate_business_profile_sync(repo_root="."):
     """Ensure HTML matches data/business-profile.json (no client-side fetch drift)."""
     sync_script = os.path.join(repo_root, "deploy", "sync_business_profile.py")
     profile_path = os.path.join(repo_root, "data", "business-profile.json")
+    errors = validate_city_profile_markers(repo_root)
     if not os.path.isfile(profile_path):
-        return [f"Missing required profile data file: {profile_path}"]
+        errors.append(f"Missing required profile data file: {profile_path}")
     if not os.path.isfile(sync_script):
-        return [f"Missing sync script: {sync_script}"]
+        errors.append(f"Missing sync script: {sync_script}")
+    if errors:
+        return errors
     res = subprocess.run(
         [sys.executable, sync_script, "--check"],
         cwd=repo_root,
