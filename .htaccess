@@ -1,96 +1,4 @@
-DirectoryIndex index.html index.php
-
-# BEGIN iThemes Security - Do not modify or remove this line
-# iThemes Security Config Details: 2
-	# Ban Hosts - Security > Settings > Banned Users
-	SetEnvIF REMOTE_ADDR "^1\.14\.14\.169$" DenyAccess
-	SetEnvIF X-FORWARDED-FOR "^1\.14\.14\.169$" DenyAccess
-	SetEnvIF X-CLUSTER-CLIENT-IP "^1\.14\.14\.169$" DenyAccess
-
-	SetEnvIF REMOTE_ADDR "^222\.73\.51\.237$" DenyAccess
-	SetEnvIF X-FORWARDED-FOR "^222\.73\.51\.237$" DenyAccess
-	SetEnvIF X-CLUSTER-CLIENT-IP "^222\.73\.51\.237$" DenyAccess
-
-	<IfModule mod_authz_core.c>
-		<RequireAll>
-			Require all granted
-			Require not env DenyAccess
-			Require not ip 1.14.14.169
-			Require not ip 222.73.51.237
-		</RequireAll>
-	</IfModule>
-	<IfModule !mod_authz_core.c>
-		Order allow,deny
-		Allow from all
-		Deny from env=DenyAccess
-		Deny from 1.14.14.169
-		Deny from 222.73.51.237
-	</IfModule>
-
-	# Protect System Files - Security > Settings > System Tweaks > System Files
-	<files .htaccess>
-		<IfModule mod_authz_core.c>
-			Require all denied
-		</IfModule>
-		<IfModule !mod_authz_core.c>
-			Order allow,deny
-			Deny from all
-		</IfModule>
-	</files>
-	<files readme.html>
-		<IfModule mod_authz_core.c>
-			Require all denied
-		</IfModule>
-		<IfModule !mod_authz_core.c>
-			Order allow,deny
-			Deny from all
-		</IfModule>
-	</files>
-	<files readme.txt>
-		<IfModule mod_authz_core.c>
-			Require all denied
-		</IfModule>
-		<IfModule !mod_authz_core.c>
-			Order allow,deny
-			Deny from all
-		</IfModule>
-	</files>
-	<files wp-config.php>
-		<IfModule mod_authz_core.c>
-			Require all denied
-		</IfModule>
-		<IfModule !mod_authz_core.c>
-			Order allow,deny
-			Deny from all
-		</IfModule>
-	</files>
-
-	# Disable Directory Browsing - Security > Settings > System Tweaks > Directory Browsing
-	Options -Indexes
-
-	<IfModule mod_rewrite.c>
-		RewriteEngine On
-
-		# Protect System Files - Security > Settings > System Tweaks > System Files
-		RewriteRule ^wp-admin/install\.php$ - [F]
-		RewriteRule ^wp-admin/includes/ - [F]
-		RewriteRule !^wp-includes/ - [S=3]
-		RewriteRule ^wp-includes/[^/]+\.php$ - [F]
-		RewriteRule ^wp-includes/js/tinymce/langs/.+\.php - [F]
-		RewriteRule ^wp-includes/theme-compat/ - [F]
-		RewriteCond %{REQUEST_FILENAME} -f
-		RewriteRule (^|.*/)\.(git|svn)/.* - [F]
-
-		# Disable PHP in Uploads - Security > Settings > System Tweaks > PHP in Uploads
-		RewriteRule ^wp\-content/uploads/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
-
-		# Disable PHP in Plugins - Security > Settings > System Tweaks > PHP in Plugins
-		RewriteRule ^wp\-content/plugins/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
-
-		# Disable PHP in Themes - Security > Settings > System Tweaks > PHP in Themes
-		RewriteRule ^wp\-content/themes/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
-	</IfModule>
-# END iThemes Security - Do not modify or remove this line
+DirectoryIndex index.html
 
 # Protect Web Palm Beaches server config files
 <FilesMatch "^(config\.local\.php|config\.example\.php|config_loader\.php|\.env)$">
@@ -103,6 +11,9 @@ DirectoryIndex index.html index.php
 	</IfModule>
 </FilesMatch>
 
+# Disable directory browsing
+Options -Indexes
+
 # Disable gzip/proxy buffering for SSE streaming endpoint
 <Files "project-brief-api.php">
 	<IfModule mod_env.c>
@@ -111,8 +22,9 @@ DirectoryIndex index.html index.php
 </Files>
 
 # Canonical host: force HTTPS and apex (no www)
-# Clean URL for AI Project Brief (/project-brief -> project-brief.html)
-# Clean URL for Privacy Policy (/privacy -> privacy-policy.html)
+# Clean URLs for privacy + project brief
+# Real 404s (no WordPress front-controller)
+# Gone (410) for legacy WP and known spam path prefixes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
@@ -124,31 +36,25 @@ RewriteRule ^ https://webpalmbeaches.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.webpalmbeaches\.com$ [NC]
 RewriteRule ^ https://webpalmbeaches.com%{REQUEST_URI} [L,R=301]
 
+# Clean URL rewrites (must resolve to real HTML files)
 RewriteRule ^project-brief/?$ project-brief.html [L,NC]
+# Canonicalize trailing slash so relative nav links on privacy-policy.html resolve
 RewriteRule ^privacy/$ /privacy [R=301,L]
 RewriteRule ^privacy$ privacy-policy.html [L,NC]
+
+# Legacy WordPress / compromise paths → 410 Gone (not 500 soft-fail)
+# Do not blanket-410 wp-content/: residual static uploads (e.g. logo SVG) must
+# stay reachable until WPB-2 migrates consumers to /assets/. Block PHP only.
+RewriteRule ^wp-login\.php$ - [G,L]
+RewriteRule ^wp-admin(?:/|$) - [G,L]
+RewriteRule ^wp-includes(?:/|$) - [G,L]
+RewriteRule ^wp-content/.*\.(?:php[0-9]?|phtml|phar)$ - [NC,G,L]
+RewriteRule ^xmlrpc\.php$ - [G,L]
+RewriteRule ^index\.php$ - [G,L]
+RewriteRule ^wp-config\.php$ - [G,L]
+RewriteRule ^es(?:/|$) - [G,L]
+RewriteRule ^casino - [G,L,NC]
 </IfModule>
 
-# BEGIN WordPress
-# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
-# dynamically generated, and should only be modified via WordPress filters.
-# Any changes to the directives between these markers will be overwritten.
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /
-RewriteRule ^index\.php$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]
-</IfModule>
-
-# END WordPress
-	# WP Maximum Execution Time Exceeded
-	<IfModule mod_php5.c>
-		php_value max_execution_time 300
-	</IfModule>
-	# WP Maximum Execution Time Exceeded
-	<IfModule mod_php5.c>
-		php_value max_execution_time 300
-	</IfModule>
+# Honest 404 for unknown paths (no index.php catch-all)
+ErrorDocument 404 /404.html
