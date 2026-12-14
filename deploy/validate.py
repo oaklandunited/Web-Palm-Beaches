@@ -222,6 +222,21 @@ def main():
         if len(html_errors) > 20:
             print(f"... and {len(html_errors) - 20} more HTML reference errors.", file=sys.stderr)
         sys.exit(1)
+
+    # 5b. Fail if HTML still points at dead WordPress upload URLs
+    wp_url_errors = []
+    for rel_path in html_files:
+        full_path = os.path.join(repo_root, rel_path)
+        with open(full_path, "r", encoding="utf-8") as f:
+            html = f.read()
+        if "/wp-content/" in html:
+            wp_url_errors.append(f"{rel_path}: contains absolute WordPress asset URL (/wp-content/). Use /assets/ instead.")
+    if wp_url_errors:
+        for err in wp_url_errors:
+            print(f"FAIL: {err}", file=sys.stderr)
+        sys.exit(1)
+    print("WordPress asset URL check: no /wp-content/ references in HTML.")
+
     print(f"HTML references verified: {links_checked} local asset links across {len(html_files)} pages OK.")
 
     print("\nPASS: All pre-deployment validation checks succeeded!")
