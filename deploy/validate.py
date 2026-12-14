@@ -162,6 +162,64 @@ def validate_commit_sha(expected_sha=None):
         return actual_sha, [f"Commit mismatch: Expected {expected_sha} but repository HEAD is at {actual_sha}."]
     return actual_sha, []
 
+# City SEO pages must keep empty bp:clients/reviews/awards hooks for dashboard Publish.
+CITY_PROFILE_MARKER_PAGES = (
+    "ai-consulting-west-palm-beach.html",
+    "ai-consulting-boca-raton.html",
+    "ai-consulting-delray-beach.html",
+    "ai-consulting-jupiter.html",
+)
+CITY_PROFILE_MARKERS = ("clients", "reviews", "awards")
+
+
+def validate_city_profile_markers(repo_root="."):
+    """Every city page needs bp:clients/reviews/awards so Publish can fill without another HTML edit."""
+    errors = []
+    for rel_path in CITY_PROFILE_MARKER_PAGES:
+        full_path = os.path.join(repo_root, rel_path)
+        if not os.path.isfile(full_path):
+            errors.append(f"Missing city page for business-profile markers: {rel_path}")
+            continue
+        try:
+            with open(full_path, "r", encoding="utf-8") as f:
+                content = f.read()
+        except OSError as e:
+            errors.append(f"Could not read {rel_path}: {e}")
+            continue
+        for name in CITY_PROFILE_MARKERS:
+            start = f"bp:{name}:start"
+            end = f"bp:{name}:end"
+            if start not in content or end not in content:
+                errors.append(
+                    f"{rel_path}: missing <!-- {start} --> / <!-- {end} --> markers "
+                    "(required for business-profile sync)"
+                )
+    return errors
+
+
+def validate_business_profile_sync(repo_root="."):
+    """Ensure HTML matches data/business-profile.json (no client-side fetch drift)."""
+    sync_script = os.path.join(repo_root, "deploy", "sync_business_profile.py")
+    profile_path = os.path.join(repo_root, "data", "business-profile.json")
+    errors = validate_city_profile_markers(repo_root)
+    if not os.path.isfile(profile_path):
+        errors.append(f"Missing required profile data file: {profile_path}")
+    if not os.path.isfile(sync_script):
+        errors.append(f"Missing sync script: {sync_script}")
+    if errors:
+        return errors
+    res = subprocess.run(
+        [sys.executable, sync_script, "--check"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        detail = (res.stderr or res.stdout or "business profile sync check failed").strip()
+        return [detail]
+    return []
+
+
 def main():
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     manifest_path = os.path.join(repo_root, "deploy", "publish-manifest.txt")
@@ -195,7 +253,15 @@ def main():
 
     manifest_set = set(validated_files)
 
-    # 3. PHP syntax
+    # 3. Business profile bake-check (JSON → HTML/JSON-LD must be in sync)
+    bp_errors = validate_business_profile_sync(repo_root)
+    if bp_errors:
+        for err in bp_errors:
+            print(f"FAIL: {err}", file=sys.stderr)
+        sys.exit(1)
+    print("Business profile sync verified: data/business-profile.json matches baked HTML/JSON-LD.")
+
+    # 4. PHP syntax
     php_files = [f for f in validated_files if f.endswith(".php")]
     php_errors = validate_php_syntax(php_files, repo_root)
     if php_errors:
@@ -204,7 +270,7 @@ def main():
         sys.exit(1)
     print(f"PHP syntax verified: {len(php_files)} file(s) OK.")
 
-    # 4. JSON integrity
+    # 5. JSON integrity
     json_files = [f for f in validated_files if f.endswith(".json")]
     json_errors = validate_json_files(json_files, repo_root)
     if json_errors:
@@ -213,7 +279,7 @@ def main():
         sys.exit(1)
     print(f"JSON integrity verified: {len(json_files)} file(s) OK.")
 
-    # 5. HTML asset & local reference checks
+    # 6. HTML asset & local reference checks
     html_files = [f for f in validated_files if f.endswith(".html")]
     links_checked, html_errors = validate_html_assets(html_files, manifest_set, repo_root)
     if html_errors:

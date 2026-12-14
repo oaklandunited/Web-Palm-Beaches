@@ -107,8 +107,14 @@ If an unexpected issue occurs on production:
 You can also run the deployment engine directly from your Mac or local terminal:
 
 ```bash
+# 0. After data/business-profile.json changes (dashboard Publish), bake into HTML/JSON-LD
+python3 deploy/sync_business_profile.py
+# Commit regenerated HTML, then point validation at that commit:
+git add -u && git commit -m "chore: bake business profile into HTML"
+export GITHUB_SHA="$(git rev-parse HEAD)"
+
 # 1. Run Pre-flight Validation
-python3 deploy/validate.py
+python3 deploy/validate.py "$GITHUB_SHA"
 
 # 2. Run Dry Run
 export DEPLOY_HOST="148.72.52.99"
