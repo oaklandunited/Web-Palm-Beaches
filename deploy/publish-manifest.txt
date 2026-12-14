@@ -10,6 +10,7 @@
 # --- Server Configuration & Routing ---
 .htaccess
 robots.txt
+llms.txt
 sitemap.xml
 search-index.json
 
