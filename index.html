@@ -4,16 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Web Palm Beaches — AI Consulting & Digital Innovation</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <script>/* theme: saved choice > OS preference > light. Runs before paint so there is no flash. */(function(){var t;try{t=localStorage.getItem('wpb-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="styles.css?v=20261120-theme">
-<script src="https://www.google.com/recaptcha/api.js?render=6LfDwJ8sAAAAAIQjuj2glcLYBM8DlKZboLlLEU9_"></script>
 <style>
 .nav-logo-text{font-family:var(--heading);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tertiary-ink)}
 .footer-brand .nav-logo img{height:36px;filter:brightness(0) invert(1)}
 
 /* === HERO === */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 0 6rem;background:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80') center/cover no-repeat;background-color:var(--bg-dark)}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 0 6rem;background:url('/assets/heroes/home-hero.jpg') center/cover no-repeat;background-color:var(--bg-dark)}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,22,57,0.82) 0%,rgba(41,80,130,0.78) 50%,rgba(64,107,149,0.72) 100%)}
 .hero-content{position:relative;z-index:2;max-width:750px;color:var(--text-light)}
 .hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;border:1px solid rgba(255,255,255,.2);font-family:var(--heading);font-size:.7rem;font-weight:700;color:var(--text-light);margin-bottom:2rem;letter-spacing:.15em;text-transform:uppercase}
@@ -557,11 +555,9 @@ footer{background:var(--bg-dark);border-top:none;padding:3.5rem 0 2rem;color:rgb
 document.getElementById('ctaForm').addEventListener('submit', function(e) {
   e.preventDefault();
   var form = this;
-  grecaptcha.ready(function() {
-    grecaptcha.execute('6LfDwJ8sAAAAAIQjuj2glcLYBM8DlKZboLlLEU9_', {action: 'cta_submit'}).then(function(token) {
-      document.getElementById('ctaRecaptchaToken').value = token;
-      form.submit();
-    });
+  window.wpbRecaptcha.execute('cta_submit').then(function(token) {
+    document.getElementById('ctaRecaptchaToken').value = token;
+    form.submit();
   });
 });
 </script>
@@ -643,7 +639,7 @@ document.getElementById('ctaForm').addEventListener('submit', function(e) {
   </div>
 </footer>
 
-<script src="shared.js?v=20261213-counters"></script>
+<script src="shared.js?v=20261213-cwv"></script>
 <script>
 // Counter animation for hero stats (final values already in HTML;
 // reduced-motion keeps them; otherwise count up when visible)

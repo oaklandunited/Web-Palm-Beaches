@@ -7,7 +7,6 @@
 <meta name="description" content="Take the free 5-minute AI Readiness Checklist. Score your business across 6 areas and discover exactly where AI can save time and generate more leads.">
 <script>/* theme: saved choice > OS preference > light. Runs before paint so there is no flash. */(function(){var t;try{t=localStorage.getItem('wpb-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="styles.css?v=20261120-theme">
-<script src="https://www.grecaptcha.com/recaptcha/api.js?render=6LfDwJ8sAAAAAIQjuj2glcLYBM8DlKZboLlLEU9_"></script>
 <style>
 
 /* === HERO SPLIT === */
@@ -1052,7 +1051,7 @@
   </div>
 </footer>
 
-<script src="shared.js?v=20261213-counters"></script>
+<script src="shared.js?v=20261213-cwv"></script>
 <script>
 (function () {
 
@@ -1105,9 +1104,8 @@
       });
 
       /* Get reCAPTCHA token then submit */
-      grecaptcha.ready(function () {
-        grecaptcha.execute('6LfDwJ8sAAAAAIQjuj2glcLYBM8DlKZboLlLEU9_', { action: 'checklist_submit' })
-          .then(function (token) {
+      window.wpbRecaptcha.execute('checklist_submit')
+        .then(function (token) {
             document.getElementById('checklistRecaptchaToken').value = token;
 
             var submitBtn = form.querySelector('.btn-submit');
@@ -1131,7 +1129,6 @@
               showSuccess();
             });
           });
-      });
     });
   }
 
